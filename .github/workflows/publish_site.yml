@@ -36,10 +36,9 @@ jobs:
         run: yarn run build
 
       - name: deploy
-        uses: JamesIves/github-pages-deploy-action@v4
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           branch: gh-pages
           folder: public
-          # gh-pages holds files the build does not produce, such as CNAME.
-          # The v4 default (clean: true) would delete them and unbind the domain.
-          clean: false
+          # CNAME lives only on gh-pages; the build does not produce it.
+          clean-exclude: CNAME
