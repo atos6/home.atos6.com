@@ -1,6 +1,5 @@
 import React from "react"
 import Chart from "../images/chart-analysis.png"
-import Chat from "../images/chat.png"
 import Envelope from "../images/envelope.png"
 import Hand from "../images/hand-graving-smartphone.png"
 import "../css/contact.scss"
@@ -29,14 +28,6 @@ export default function Contact() {
                 </strong>
               </span>
             </a>
-          </p>
-        </div>
-        <div>
-          <img alt="Chat baloon" src={Chat} />
-          <h5>Chat Online</h5>
-          <p>
-            Deseja um contato mais rápido?{" "}
-            <strong>Acesse em horário comercial nosso chat online! </strong>
           </p>
         </div>
         <div>
