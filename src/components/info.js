@@ -1,4 +1,4 @@
-import React, { useRef } from "react"
+import React, { useRef, useState } from "react"
 import { injectIntl } from "react-intl"
 import Slick from "react-slick"
 
@@ -17,6 +17,39 @@ const slickSettings = {
   autoplay: true
 }
 
+const youtubeId = url => url.match(/\/embed\/([^?/]+)/)[1]
+
+// The YouTube player only loads after a click, so the page makes no request
+// to YouTube (and stores nothing from it) until the visitor asks for a video.
+// Thumbnails live in static/videos/<id>.jpg.
+const TestimonialVideo = ({ url, label }) => {
+  const [playing, setPlaying] = useState(false)
+
+  if (playing) {
+    return (
+      <iframe
+        width="580"
+        height="299"
+        src={`${url}?autoplay=1&rel=0`}
+        title={label}
+        frameBorder="0"
+        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+      />
+    )
+  }
+
+  return (
+    <button
+      type="button"
+      className="video-facade"
+      aria-label={label}
+      style={{ backgroundImage: `url(/videos/${youtubeId(url)}.jpg)` }}
+      onClick={() => setPlaying(true)}
+    />
+  )
+}
+
 const Info = ({ intl, organizationsCount, testimonials }) => {
   const sliderRef = useRef(null)
 
@@ -25,13 +58,12 @@ const Info = ({ intl, organizationsCount, testimonials }) => {
       <div key={index} className="info-testimonials-item">
         <div className="column">
           <div className="testimonial-content-video">
-            <iframe
-              key={index}
-              width="580"
-              height="299"
-              src={`${testimonial.video}?mode=opaque&amp;rel=0&amp;autohide=1&amp;wmode=transparent`}
-              frameBorder="0"
-              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+            <TestimonialVideo
+              url={testimonial.video}
+              label={intl.formatMessage(
+                { id: "info.play-video" },
+                { author: testimonial.author }
+              )}
             />
           </div>
         </div>

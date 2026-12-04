@@ -56,17 +56,8 @@ module.exports = {
       resolve: "gatsby-plugin-preconnect",
       options: {
         domains: [
-          "https://googleads.g.doubleclick.net",
-          "https://static.doubleclick.net",
-          "https://stats.g.doubleclick.net",
-          "https://connect.facebook.net",
           "https://fonts.googleapis.com",
           "https://blog.atos6.com",
-          "https://www.googletagmanager.com",
-          "https://js.intercomcdn.com",
-          "https://api-iam.intercom.io",
-          "https://widget.intercom.io",
-          "https://marketingplatform.google.com",
         ],
       },
     },
@@ -114,22 +105,6 @@ module.exports = {
       },
     },
     `gatsby-transformer-json`,
-    {
-      resolve: `gatsby-plugin-facebook-pixel`,
-      options: {
-        pixelId: process.env.FACEBOOK_PIXEL_ID,
-      },
-    },
-    {
-      resolve: "gatsby-plugin-google-tagmanager",
-      options: {
-        id: process.env.GOOGLE_TAG_MANAGER_IDS || null,
-
-        // Include GTM in development.
-        // Defaults to false meaning GTM will only be loaded in production.
-        includeInDevelopment: false,
-      },
-    },
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
